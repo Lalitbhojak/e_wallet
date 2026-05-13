@@ -1,0 +1,42 @@
+package org.e_wallet.entities;
+
+import jakarta.persistence.*;
+import lombok.*;
+import org.e_wallet.enums.TransactionStatus;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Table(name = "transaction")
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@Setter
+public class Transaction {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "id", nullable = false)
+    private UUID id;
+
+    @ManyToOne
+    @JoinColumn(name = "sender_id", nullable = false)
+    private User sender;
+
+    @ManyToOne
+    @JoinColumn(name = "receiver_id", nullable = false)
+    private User receiver;
+
+    @Column(name = "amount", nullable = false)
+    private double amount;
+
+    @Column(name = "txn_time", nullable = false)
+    @Builder.Default
+    private LocalDateTime transactionTime = LocalDateTime.now();
+
+    @Column(name = "status")
+    @Builder.Default
+    private TransactionStatus transactionStatus = TransactionStatus.SUCCESS;
+}
